@@ -1,0 +1,12 @@
+@theme {
+  --color-*: initial;
+  --color-background: #290044;
+  --color-surface: #500071;
+  --color-accent: #8A2A78;
+  --color-text: #EEE3B0;
+  --color-success: #7FD1A0;
+  --color-warning: #F2B84B;
+  --color-error: #FF7A7A;
+  --color-muted: #B9A6C9;
+  --color-border: #8B5CA8;
+}
