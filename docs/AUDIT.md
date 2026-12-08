@@ -1,6 +1,6 @@
 # Grindset: Project Audit
 
-Grindset · v0.2 · 8 Dec 2026 · Source of truth for you, me and Antigravity
+Grindset · v0.3 · 8 Dec 2026 · Source of truth for you, me and Antigravity
 
 ## 1. How to use this audit
 
@@ -53,15 +53,16 @@ Save this file in your project (for example `docs/AUDIT.md`) and keep it updated
 | ID | Decision | Answer | Tag |
 |---|---|---|---|
 | D1 | Platform | Responsive web app first, runnable on mobile later | [YOU] |
-| D2 | Tech stack | You left this to me. Proposal: React (built with Vite) + Tailwind CSS + Supabase for database and login (section 9) | [PROPOSED] |
+| D2 | Tech stack | Approved: React (built with Vite) + Tailwind CSS + Supabase for database and login (section 9) | [YOU] |
 | D3 | AI provider and budget | Parked with the AI phase. Free when it returns; code stays provider-agnostic (section 8) | [YOU] |
 | D4 | App name | Grindset | [YOU] |
 | D5 | Users | You and your classmates first; other users later; users can be under 18 | [YOU] |
 | D6 | The AI's other features | Parked. Direction when it returns: automate tasks, track progress, give tips when asked | [YOU] |
 | D7 | Hosting | You deploy it and share a link with classmates (section 9) | [YOU] |
 | D8 | Rewards | A free-text label the user writes for themselves | [YOU] |
-| D9 | Under-18 users | Ask for an age range at signup (under 18 / 18+). Collect only what the app needs. No ads or third-party tracking. Add a parental-consent step for under-18 accounts if the law requires it (check first). No weight-loss or calorie targets for under-18s in the fitness tab. | [PROPOSED] |
+| D9 | Under-18 users | Approved: ask for an age range at signup (under 18 / 18+). Collect only what the app needs. No ads or third-party tracking. Add a parental-consent step for under-18 accounts if the law requires it (check first). No weight-loss or calorie targets for under-18s in the fitness tab. | [YOU] |
 | D10 | Deadline | None. Personal project | [YOU] |
+| D11 | Repository | Public on GitHub, so secrets are never committed (section 9) | [YOU] |
 
 ## 5. Design system
 
@@ -82,7 +83,7 @@ Colours read from your screenshot:
 - #8A2A78 on #290044: about 2.3:1. **Fails** the 3:1 minimum for UI elements. Don't use magenta alone for text, thin icons or borders on the dark background. Use it as a fill with cream on top.
 - #500071 on #290044: about 1.3:1. Cards will barely separate from the background, so add a subtle border or shadow.
 
-You asked me to choose the extra colours. These five are proposed, and each passes contrast on the dark background (my own calculation; verify with a checker). Never rely on colour alone: pair each status colour with an icon and a word. The keyboard focus ring reuses cream #EEE3B0. [PROPOSED]
+You asked me to choose the extra colours. You approved these five, and each passes contrast on the dark background (my own calculation; verify with a checker). Never rely on colour alone: pair each status colour with an icon and a word. The keyboard focus ring reuses cream #EEE3B0. [YOU] approved 8 Dec 2026.
 
 | Hex | Role | Contrast on #290044 | Contrast on #500071 |
 |---|---|---|---|
@@ -164,13 +165,15 @@ R7 only says “tracks progress based on lifting or bodyweight.” The details b
 
 **Hosting (D7):** deploy a first version in Phase 1, not at the end, so problems with login redirects and secret keys show up early. Secret keys go in the host's environment settings, never in the code. Pick a host with a free tier and check its current limits first. [VERIFY]
 
+**Keys and env files (public repo, D11):** the repo is public, so anything committed, even in an old commit, is visible to everyone. Secrets live only in env files that `.gitignore` excludes (`.env` and `.env.*`; only `.env.example` is allowed in git). Vite sends variables whose names start with `VITE_` to the browser, so only public values may use that prefix. Supabase's public key (called anon or publishable) is designed for the browser and is protected by row-level security. The service-role key must never go in frontend code or in a `VITE_` variable. [VERIFY in the Vite and Supabase docs]
+
 ## 10. Build phases
 
 Each phase ends with a working app and a git commit.
 
 | Phase | Build | Done means |
 |---|---|---|
-| 0 | Project setup, colour tokens in one file, layout shell with empty tabs, this audit saved in the repo | App runs; palette defined in one place |
+| 0 | Project setup, colour tokens in one file, layout shell with empty tabs, this audit saved in the repo | App runs; palette defined in one place. Done 8 Dec 2026. |
 | 1 | Signup, login, logout, database, profile row, first deploy to a shared link (R1, R2) | Two test users can't see each other's data, and the deployed link works for someone else |
 | 2 | Tasks and rewards (R4, R12) | Create, edit, complete tasks; attach a reward; reward shows on completion |
 | 3 | XP, levels and Home (R3, R8) | Level function has passing tests; Home shows the four items from section 5 |
@@ -250,7 +253,7 @@ After finishing: list changed files, how I run it, and anything you could not ve
 
 ## 13. Open questions
 
-1. Do you accept the under-18 proposal in D9, or want something different?
+1. Which hosting service do you want for the Phase 1 deploy? (I'll compare options when we get there.)
 2. With AI parked, is there anything in the requirements register you want to add, change or drop?
 
 ## 14. Decision log
@@ -261,3 +264,4 @@ After finishing: list changed files, how I run it, and anything you could not ve
 | 8 Dec 2026 | D1–D6 answered: responsive web app first, mobile later; stack left to Claude (React + Supabase proposed); AI provider undecided, free for now; name Grindset; initial users you and classmates; AI's extra features undecided. | You |
 | 8 Dec 2026 | Classmates reach the app through a shared link you deploy (D7); rewards are a free-text label (D8). Deadline still unclear. | You |
 | 8 Dec 2026 | Users can be under 18 (D9 proposed). AI parked until later. No deadline (D10). Extra colours delegated to Claude (section 5). Stack narrowed to React with Vite, Tailwind and Supabase (D2). | You / Claude |
+| 8 Dec 2026 | D2, the five extra colours and the under-18 rules (D9) approved. Repository is public (D11). Phase 0 complete: visual checks passed, all nine colours match section 5, .env files now ignored by git. | You / Claude |
